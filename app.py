@@ -101,28 +101,19 @@ def preparar_filme(resposta):
     }
 
 
-def buscar_filmes(genero=None, limite=20):
+def buscar_filmes(genero=None):
     '''Consulta os Fatos (SEPARADOS COM VIRGULA)'''
     consulta_base = "catalogo_filme(Id, Titulo, Genero, Duracao, Resumo)"
     
     if genero:
         ''' LISTA FECHADA (Gêneros) '''
         consulta = f"{consulta_base}, Genero = {genero}"
-        respostas = prolog.query(consulta, maxresult=limite)
+        respostas = prolog.query(consulta)
         return [preparar_filme(resposta) for resposta in respostas]
 
-    filmes = []
-    generos_disponiveis = list(generos)
-    random.shuffle(generos_disponiveis)
-
-    for genero_codigo in generos_disponiveis:
-        consulta = f"{consulta_base}, Genero = {genero_codigo}"
-        resposta = next(prolog.query(consulta, maxresult=1), None)
-        if resposta is not None:
-            filmes.append(preparar_filme(resposta))
-        if len(filmes) == 10:
-            break
-    return filmes
+    filmes = [preparar_filme(resposta) for resposta in prolog.query(consulta_base)]
+    random.shuffle(filmes)
+    return filmes[:25]
 
 
 def carregar_serie(i, poster):
