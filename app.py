@@ -1,5 +1,6 @@
 '''CASO EU ESQUECER DE ALGO, VER NO MATERIAL DO PROFESSOR'''
 
+import json
 from pathlib import Path
 import random
 
@@ -56,11 +57,8 @@ destaque_series = (
     ("the_mandalorian", "https://image.tmdb.org/t/p/w500/eU1i6eHXlzMOlEq0ku1Rzq7Y4wA.jpg"),
 )
 
-poster = {
-    "duro_de_matar": "https://image.tmdb.org/t/p/w500/1NnCbaFaWgHczKjH5Eii46VmpPp.jpg",
-    "matrix": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-    "toy_story": "https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
-}
+with open(pasta_projeto / "dados" / "poster.json", encoding="utf-8") as arquivo_posters:
+    posters = json.load(arquivo_posters)
 
 
 def texto_prolog(valor):
@@ -97,7 +95,7 @@ def preparar_filme(resposta):
         "genero": generos.get(genero, genero),
         "duracao": int(resposta["Duracao"]),
         "resumo": texto_prolog(resposta["Resumo"]),
-        "poster": poster.get(i),
+        "poster": posters.get(i),
     }
 
 
