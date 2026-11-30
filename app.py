@@ -44,6 +44,8 @@ generos = {
 
 
 
+
+
 ''' Poster dos Filmes e Séries em Destaque '''
 destaque_filmes = (
     ("duro_de_matar", "https://image.tmdb.org/t/p/w500/1NnCbaFaWgHczKjH5Eii46VmpPp.jpg"),
@@ -52,12 +54,13 @@ destaque_filmes = (
 )
 
 destaque_series = (
-    ("reacher", "https://image.tmdb.org/t/p/w500/f1VCQIG2iCyOookdgOzwtUpwWC0.jpg"),
-    ("the_boys", "https://image.tmdb.org/t/p/w500/2zmTngn1tYC1AvfnrFLhxeD82hz.jpg"),
-    ("the_mandalorian", "https://image.tmdb.org/t/p/w500/eU1i6eHXlzMOlEq0ku1Rzq7Y4wA.jpg"),
+    ("reacher", "https://static.tvmaze.com/uploads/images/original_untouched/636/1591350.jpg"),
+    ("the_boys", "https://static.tvmaze.com/uploads/images/original_untouched/619/1547768.jpg"),
+    ("the_mandalorian", "https://static.tvmaze.com/uploads/images/original_untouched/501/1253498.jpg"),
 )
 
-posters_series = dict(destaque_series)
+
+
 
 with open(pasta_projeto / "dados" / "poster.json", encoding="utf-8") as arquivo_posters:
     posters = json.load(arquivo_posters)
@@ -144,7 +147,7 @@ def preparar_serie(resposta):
         "genero": generos.get(genero, genero),
         "episodios": int(resposta["Episodios"]),
         "resumo": texto_prolog(resposta["Resumo"]),
-        "poster": posters_series.get(i),
+        "poster": posters.get(i),
     }
 
 
@@ -241,7 +244,6 @@ def arquivos_javascript(nome_arquivo):
 @app.get("/img/<path:nome_arquivo>")
 def imagens_locais(nome_arquivo):
     return send_from_directory(pasta_projeto / "img", nome_arquivo)
-
 
 
 
