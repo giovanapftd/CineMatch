@@ -57,6 +57,8 @@ destaque_series = (
     ("the_mandalorian", "https://image.tmdb.org/t/p/w500/eU1i6eHXlzMOlEq0ku1Rzq7Y4wA.jpg"),
 )
 
+posters_series = dict(destaque_series)
+
 with open(pasta_projeto / "dados" / "poster.json", encoding="utf-8") as arquivo_posters:
     posters = json.load(arquivo_posters)
 
@@ -133,6 +135,32 @@ def carregar_serie(i, poster):
     }
 
 
+def preparar_serie(resposta):
+    i = texto_prolog(resposta["Id"])
+    genero = texto_prolog(resposta["Genero"])
+
+    return {
+        "titulo": texto_prolog(resposta["Titulo"]),
+        "genero": generos.get(genero, genero),
+        "episodios": int(resposta["Episodios"]),
+        "resumo": texto_prolog(resposta["Resumo"]),
+        "poster": posters_series.get(i),
+    }
+
+
+def buscar_series(genero=None):
+    consulta_base = "catalogo_serie(Id, Titulo, Genero, Episodios, Resumo)"
+
+    if genero:
+        consulta = f"{consulta_base}, Genero = {genero}"
+        respostas = prolog.query(consulta)
+        return [preparar_serie(resposta) for resposta in respostas]
+
+    series = [preparar_serie(resposta) for resposta in prolog.query(consulta_base)]
+    random.shuffle(series)
+    return series[:25]
+
+
 
 
 
@@ -177,7 +205,17 @@ def filmes():
 '''LOCALIZA AS PASTAS DO PROJETO'''
 @app.get("/series.html")
 def series():
-    return render_template("series.html")
+    genero = request.args.get("genero", "").strip().lower()
+    if genero not in generos:
+        genero = ""
+
+    return render_template(
+        "series.html",
+        series=buscar_series(genero=genero or None),
+        generos=generos,
+        genero_selecionado=genero,
+        nome_genero=generos.get(genero, ""),
+    )
 
 
 @app.get("/documentarios.html")
@@ -188,6 +226,11 @@ def documentarios():
 @app.get("/style/<path:nome_arquivo>")
 def estilos(nome_arquivo):
     return send_from_directory(pasta_projeto / "style", nome_arquivo)
+
+
+@app.get("/font/<path:nome_arquivo>")
+def fontes(nome_arquivo):
+    return send_from_directory(pasta_projeto / "font", nome_arquivo)
 
 
 @app.get("/js/<path:nome_arquivo>")
