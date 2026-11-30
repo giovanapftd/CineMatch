@@ -1,8 +1,8 @@
 @charset "UTF-8";
 
 @font-face {
-    font-family: Blacker Shield;
-    src: url(../font/BlackerShield-Personal-Use-Only.ttf) format(truetype);
+    font-family: 'Blacker Shield';
+    src: url('/font/BlackerShield-Personal-Use-Only.ttf') format('truetype');
 }
 
 :root {
@@ -781,5 +781,230 @@ main {
 
     .cabecalho-grupo {
         align-items: center;
+    }
+}
+
+
+
+/* Página de Filmes */
+.pagina-filmes {
+    width: 100%;
+    
+    padding: 52px clamp(24px, 4vw, 56px) 80px;
+}
+
+.cabecalho-filmes {
+    border-bottom: 1px solid var(--cor-borda);
+
+    padding: 0 0 34px;
+}
+
+.titulo-pagina-filmes {
+    font-family: var(--fonte-principal), Georgia, serif;
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    font-weight: 500;
+
+    color: var(--cor-texto);
+    line-height: 1;
+}
+
+.texto-pagina-filmes {
+    color: var(--cor-texto-suave);
+    line-height: 1.65;
+
+    max-width: 600px;
+
+    margin-top: 13px;
+}
+
+.filtro-genero-filmes {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.campo-genero-filmes {
+    display: grid;
+
+    gap: 7px;
+
+    min-width: min(280px, 100%);
+}
+
+.campo-genero-filmes label {
+    font-size: .83rem;
+
+    color: var(--cor-texto-suave);
+}
+
+.campo-genero-filmes select {
+    font: inherit;
+
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+
+    color: var(--cor-texto);
+
+    min-height: 44px;
+
+    padding: 0 38px 0 12px;
+
+    outline: none;
+}
+
+.campo-genero-filmes select:focus-visible {
+    border-color: var(--cor-destaque-secundario);
+}
+
+.botao-filtro-filmes {
+    font: inherit;
+    font-weight: 700;
+
+    background: var(--cor-destaque-primário);
+    border: 1px solid var(--cor-destaque-primário);
+    border-radius: 7px;
+
+    color: var(--cor-texto);
+
+    min-height: 44px;
+
+    padding: 0 17px;
+    
+    cursor: pointer;
+}
+
+.botao-filtro-filmes:hover,
+.botao-filtro-filmes:focus-visible {
+    outline: 2px solid var(--cor-destaque-secundario);
+    outline-offset: 2px;
+}
+
+.limpar-filtro-filmes {
+    color: var(--cor-texto-suave);
+    text-underline-offset: 4px;
+
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    padding: 0 8px;
+}
+
+.limpar-filtro-filmes:hover,
+.limpar-filtro-filmes:focus-visible {
+    color: var(--cor-texto);
+}
+
+.secao-filmes {
+    padding-top: 34px;
+}
+
+.cabecalho-lista-filmes {
+    margin-bottom: 20px;
+}
+
+.cabecalho-lista-filmes h2 {
+    font-size: 1.45rem;
+    font-weight: 600;
+
+    color: var(--cor-texto);
+}
+
+.cabecalho-lista-filmes p {
+    font-size: .9rem;
+
+    color: var(--cor-texto-suave);
+
+    margin-top: 8px;
+}
+
+.grade-filmes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.grade-filmes .poster-catalogo {
+    height: 380px;
+}
+
+.poster-filme {
+    background:
+        radial-gradient(ellipse at 70% 25%, rgba(245, 197, 24, .18), transparent 30%),
+        linear-gradient(145deg, #252833, #101116 75%);
+}
+
+.titulo-poster-fallback {
+    font-family: var(--fonte-principal), Georgia, serif;
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+
+    color: var(--cor-texto);
+    line-height: 1.1;
+    text-align: center;
+
+    width: 100%;
+
+    padding: 24px;
+
+    overflow-wrap: anywhere;
+}
+
+.mensagem-sem-filmes {
+    border: 1px dashed var(--cor-borda);
+    border-radius: 9px;
+
+    color: var(--cor-texto-suave);
+    text-align: center;
+
+    grid-column: 1 / -1;
+
+    padding: 30px;
+}
+
+
+
+
+
+@media (max-width: 1100px) {
+    .grade-filmes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 980px) {
+    .grade-filmes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .pagina-filmes {
+        padding: 38px 12px 60px;
+    }
+
+    .grade-filmes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        
+        gap: 12px;
+    }
+
+    .grade-filmes .poster-catalogo {
+        height: 320px;
+    }
+}
+
+@media (max-width: 420px) {
+    .grade-filmes {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-filmes .poster-catalogo {
+        height: 390px;
     }
 }

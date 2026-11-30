@@ -50,5 +50,88 @@
 
         </div>
     </header>
+
+
+    
+    <!-- Catálogo de Filmes -->
+    <main class="pagina-filmes">
+        <section class="cabecalho-filmes" aria-labelledby="titulo-pagina-filmes">
+            <p class="etiqueta-catalogo">Catálogo CINEMATCH</p>
+            <h1 class="titulo-pagina-filmes" id="titulo-pagina-filmes">Filmes</h1>
+            <p class="texto-pagina-filmes">
+                Explore uma seleção de filmes e filtre pelo gênero que combina com você.
+            </p>
+
+            <form class="filtro-genero-filmes" action="/filmes.html" method="get">
+                <div class="campo-genero-filmes">
+                    <label for="genero-filmes">Escolha um gênero</label>
+                    <select id="genero-filmes" name="genero">
+                        <option value="">Todos os gêneros</option>
+                        {% for codigo, nome in generos.items() %}
+                        <option value="{{ codigo }}" {% if genero_selecionado == codigo %}selected{% endif %}>{{ nome }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button class="botao-filtro-filmes" type="submit">Filtrar filmes</button>
+
+                {% if genero_selecionado %}
+                <a class="limpar-filtro-filmes" href="/filmes.html">Limpar filtro</a>
+                {% endif %}
+            </form>
+        </section>
+
+        <section class="secao-filmes" aria-labelledby="titulo-lista-filmes">
+            <div class="cabecalho-lista-filmes">
+
+                <div>
+                    <h2 id="titulo-lista-filmes">
+                        {% if genero_selecionado %}
+                        Filmes de {{ nome_genero }}
+                        {% else %}
+                        Descubra filmes
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if genero_selecionado %}
+                        Mostrando {{ filmes|length }} filme(s) cadastrados neste gênero.
+                        {% else %}
+                        Uma seleção inicial com {{ filmes|length }} filmes de gêneros variados.
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="grade-catalogo grade-filmes">
+
+                {% for filme in filmes %}
+                <article class="card-catalogo">
+
+                    <div class="poster-catalogo poster-filme">
+                        {% if filme.poster %}
+                        <img src="{{ filme.poster }}" alt="Pôster do filme {{ filme.titulo }}" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                        <span class="titulo-poster-fallback" hidden>{{ filme.titulo }}</span>
+                        {% else %}
+                        <span class="titulo-poster-fallback">{{ filme.titulo }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-card">
+                        <p class="detalhe-card">{{ filme.genero }} <span>•</span> {{ filme.duracao }} min</p>
+                        <h3>{{ filme.titulo }}</h3>
+                        <p>{{ filme.resumo }}</p>
+                    </div>
+
+                </article>
+                {% else %}
+
+                <p class="mensagem-sem-filmes">Não há filmes cadastrados para esse gênero.</p>
+                {% endfor %}
+            </div>
+            
+        </section>
+    </main>
 </body>
 </html>
