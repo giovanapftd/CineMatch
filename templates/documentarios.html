@@ -5,22 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="shortcut icon" href="../img/favicon/favicon.ico" type="image/x-icon">
-    
     <link rel="stylesheet" href="../style/style.css">
-    <title>CineMatch</title>
+    <title>Documentários | CineMatch</title>
 </head>
 <body>
     <!-- Barra de Navegação -->
     <header>
         <div>
-            <a class="titulo" href="inicio.html">Cine<span class="palavra-destaque">Match</span> </a>
+            <a class="titulo" href="inicio.html">Cine<span class="palavra-destaque">Match</span></a>
 
             <nav>
                 <ul>
                     <li><a href="inicio.html">Início</a></li>
                     <li><a href="filmes.html">Filmes</a></li>
                     <li><a href="series.html">Séries</a></li>
-                    <li><a href="documentarios.html">Documentários</a></li>
+                    <li><a href="documentarios.html" aria-current="page">Documentários</a></li>
 
                     <li class="botao-genero">
                         <button class="genre-trigger" type="button" aria-haspopup="true" aria-expanded="false">
@@ -44,11 +43,65 @@
                             <button class="opcao-genero" type="button" role="menuitem">Terror</button>
                         </div>
                     </li>
-
                 </ul>
             </nav>
-
         </div>
     </header>
+
+    <main class="pagina-documentarios">
+        <section class="cabecalho-documentarios" aria-labelledby="titulo-pagina-documentarios">
+            <p class="etiqueta-catalogo">Catálogo CINEMATCH</p>
+            <h1 id="titulo-pagina-documentarios">Documentários</h1>
+            <p class="texto-introducao-documentarios">
+                Histórias reais, ideias e descobertas para assistir e conhecer o mundo.
+            </p>
+        </section>
+
+        <section class="secao-documentarios" aria-labelledby="titulo-lista-documentarios">
+            <div class="cabecalho-lista-documentarios">
+                <div>
+                    <h2 id="titulo-lista-documentarios">Descubra documentários</h2>
+                    <p>{{ quantidade_filmes }} filmes e {{ quantidade_series }} séries documentais.</p>
+                </div>
+            </div>
+
+            <div class="grade-catalogo grade-documentarios">
+
+                {% for documentario in documentarios %}
+                <article class="card-catalogo">
+
+                    <div class="poster-catalogo poster-documentario">
+                        {% if documentario.poster %}
+                        <img src="{{ documentario.poster }}" alt="Pôster do documentário {{ documentario.titulo }}" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                        <span class="titulo-poster-fallback" hidden>{{ documentario.titulo }}</span>
+
+                        {% else %}
+                        <span class="titulo-poster-fallback">{{ documentario.titulo }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-card">
+                        <p class="detalhe-card">
+                            {{ documentario.genero }} <span>•</span> {{ documentario.formato }} <span>•</span>
+                            {% if documentario.formato == "Filme" %}
+                            {{ documentario.duracao }} min
+                            {% else %}
+                            {{ documentario.episodios }} episódios
+                            {% endif %}
+                        </p>
+                        <h3>{{ documentario.titulo }}</h3>
+                        <p>{{ documentario.resumo }}</p>
+                    </div>
+
+                </article>
+
+                {% else %}
+                <p class="mensagem-sem-documentarios">Não há documentários cadastrados.</p>
+                {% endfor %}
+
+            </div>
+        </section>
+        
+    </main>
 </body>
 </html>
