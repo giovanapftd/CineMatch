@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="shortcut icon" href="../img/favicon/favicon.ico" type="image/x-icon">
-    
     <link rel="stylesheet" href="../style/style.css">
     <title>CineMatch</title>
 </head>
@@ -50,5 +49,88 @@
 
         </div>
     </header>
+
+
+    
+    <!-- Catálogo de Séries -->
+    <main class="pagina-series">
+        <section class="cabecalho-series" aria-labelledby="titulo-pagina-series">
+            <p class="etiqueta-catalogo">Catálogo CINEMATCH</p>
+            <h1 id="titulo-pagina-series">Séries</h1>
+            <p class="texto-introducao-series">
+                Encontre sua próxima série e confira quantos episódios ela tem.
+            </p>
+
+            <form class="filtro-genero-series" action="/series.html" method="get">
+                <div class="campo-genero-series">
+                    <label for="genero-series">Escolha um gênero</label>
+                    <select id="genero-series" name="genero">
+                        <option value="">Todos os gêneros</option>
+                        {% for codigo, nome in generos.items() %}
+                        <option value="{{ codigo }}" {% if genero_selecionado == codigo %}selected{% endif %}>{{ nome }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button class="botao-filtro-series" type="submit">Filtrar séries</button>
+
+                {% if genero_selecionado %}
+                <a class="limpar-filtro-series" href="/series.html">Limpar filtro</a>
+                {% endif %}
+            </form>
+        </section>
+
+        <section class="secao-series" aria-labelledby="titulo-lista-series">
+            <div class="cabecalho-lista-series">
+
+                <div>
+                    <h2 id="titulo-lista-series">
+                        {% if genero_selecionado %}
+                        Séries de {{ nome_genero }}
+                        {% else %}
+                        Descubra séries
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if genero_selecionado %}
+                        Mostrando {{ series|length }} série(s) cadastradas neste gênero.
+                        {% else %}
+                        Uma seleção inicial com {{ series|length }} séries de gêneros variados.
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="grade-catalogo grade-series">
+
+                {% for serie in series %}
+                <article class="card-catalogo">
+
+                    <div class="poster-catalogo poster-serie">
+                        {% if serie.poster %}
+                        <img src="{{ serie.poster }}" alt="Pôster da série {{ serie.titulo }}" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                        <span class="titulo-poster-fallback" hidden>{{ serie.titulo }}</span>
+                        {% else %}
+                        <span class="titulo-poster-fallback">{{ serie.titulo }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-card">
+                        <p class="detalhe-card">{{ serie.genero }} <span>•</span> {{ serie.episodios }} episódios</p>
+                        <h3>{{ serie.titulo }}</h3>
+                        <p>{{ serie.resumo }}</p>
+                    </div>
+
+                </article>
+                {% else %}
+
+                <p class="mensagem-sem-series">Não há séries cadastradas para esse gênero.</p>
+                {% endfor %}
+            </div>
+            
+        </section>
+    </main>
 </body>
 </html>
