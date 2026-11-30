@@ -1259,12 +1259,12 @@ catalogo_serie(the_sinner, 'The Sinner', thriller_psicologico, 32,
 % -=-=-=- Regras -=-=-=-
 
 % Retorna filmes do gênero escolhido.
-% Para filmes, o sexto argumento é duração do filme em min.
+% Para filmes, o sexto argumento é 0, mostra a duração no quinto arqumento os min.
 do_genero(Genero, Id, Titulo, filme, Duracao, 0, Resumo) :-
     catalogo_filme(Id, Titulo, Genero, Duracao, Resumo).
 
 % Retorna séries do gênero escolhido.
-% Para séries, duração não é armazenada; é sexto argumento é o número de episódios.
+% Para séries, duração não é armazenada, o sexto argumento é o número de episódios.
 do_genero(Genero, Id, Titulo, serie, 0, Episodios, Resumo) :-
     catalogo_serie(Id, Titulo, Genero, Episodios, Resumo).
 
