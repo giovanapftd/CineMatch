@@ -223,7 +223,22 @@ def series():
 
 @app.get("/documentarios.html")
 def documentarios():
-    return render_template("documentarios.html")
+    filmes = buscar_filmes(genero="documentario")
+    series = buscar_series(genero="documentario")
+    documentarios = [
+        {**filme, "formato": "Filme"}
+        for filme in filmes
+    ] + [
+        {**serie, "formato": "Série"}
+        for serie in series
+    ]
+
+    return render_template(
+        "documentarios.html",
+        documentarios=documentarios,
+        quantidade_filmes=len(filmes),
+        quantidade_series=len(series),
+    )
 
 
 @app.get("/style/<path:nome_arquivo>")
