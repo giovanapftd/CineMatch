@@ -104,10 +104,23 @@ def preparar_filme(resposta):
     }
 
 
-def buscar_filmes(genero=None):
+def buscar_filmes(genero=None, duracao_maxima=None):
     '''Consulta os Fatos (SEPARADOS COM VIRGULA)'''
     consulta_base = "catalogo_filme(Id, Titulo, Genero, Duracao, Resumo)"
-    
+
+    if duracao_maxima is not None:
+        consulta = (
+            f"filme_ate(Genero, {duracao_maxima}, "
+            "Id, Titulo, Duracao, Resumo)"
+        )
+        if genero:
+            consulta += f", Genero = {genero}"
+        filmes = [preparar_filme(resposta) for resposta in prolog.query(consulta)]
+        if genero is None:
+            random.shuffle(filmes)
+            return filmes[:25]
+        return filmes
+
     if genero:
         ''' LISTA FECHADA (Gêneros) '''
         consulta = f"{consulta_base}, Genero = {genero}"
@@ -151,8 +164,21 @@ def preparar_serie(resposta):
     }
 
 
-def buscar_series(genero=None):
+def buscar_series(genero=None, episodios_minimos=None):
     consulta_base = "catalogo_serie(Id, Titulo, Genero, Episodios, Resumo)"
+
+    if episodios_minimos is not None:
+        consulta = (
+            f"serie_com_minimo(Genero, {episodios_minimos}, "
+            "Id, Titulo, Episodios, Resumo)"
+        )
+        if genero:
+            consulta += f", Genero = {genero}"
+        series = [preparar_serie(resposta) for resposta in prolog.query(consulta)]
+        if genero is None:
+            random.shuffle(series)
+            return series[:25]
+        return series
 
     if genero:
         consulta = f"{consulta_base}, Genero = {genero}"
@@ -193,12 +219,27 @@ def filmes():
     if genero not in generos:
         genero = ""
 
+    duracao_parametro = request.args.get("duracao_maxima")
+    duracao_maxima = None
+    if duracao_parametro:
+        try:
+            duracao_maxima = int(duracao_parametro)
+        except ValueError:
+            duracao_maxima = None
+        if duracao_maxima is not None and not 60 <= duracao_maxima <= 210:
+            duracao_maxima = None
+
     return render_template(
         "filmes.html",
-        filmes=buscar_filmes(genero=genero or None),
+        filmes=buscar_filmes(
+            genero=genero or None,
+            duracao_maxima=duracao_maxima,
+        ),
         generos=generos,
         genero_selecionado=genero,
         nome_genero=generos.get(genero, ""),
+        duracao_visual=duracao_maxima if duracao_maxima is not None else 210,
+        duracao_selecionada=duracao_maxima is not None,
     )
 
 
@@ -212,12 +253,27 @@ def series():
     if genero not in generos:
         genero = ""
 
+    episodios_parametro = request.args.get("episodios_minimos")
+    episodios_minimos = None
+    if episodios_parametro:
+        try:
+            episodios_minimos = int(episodios_parametro)
+        except ValueError:
+            episodios_minimos = None
+        if episodios_minimos is not None and not 6 <= episodios_minimos <= 24:
+            episodios_minimos = None
+
     return render_template(
         "series.html",
-        series=buscar_series(genero=genero or None),
+        series=buscar_series(
+            genero=genero or None,
+            episodios_minimos=episodios_minimos,
+        ),
         generos=generos,
         genero_selecionado=genero,
         nome_genero=generos.get(genero, ""),
+        episodios_visual=episodios_minimos if episodios_minimos is not None else 6,
+        episodios_selecionados=episodios_minimos is not None,
     )
 
 

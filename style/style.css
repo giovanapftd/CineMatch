@@ -861,6 +861,33 @@ main {
     border-color: var(--cor-destaque-secundario);
 }
 
+.campo-duracao-filmes {
+    display: grid;
+
+    gap: 7px;
+
+    min-width: min(280px, 100%);
+}
+
+.campo-duracao-filmes label {
+    font-size: .83rem;
+
+    color: var(--cor-texto-suave);
+}
+
+.campo-duracao-filmes output {
+    font-weight: 700;
+
+    color: var(--cor-texto);
+}
+
+.campo-duracao-filmes input {
+    width: 100%;
+
+    accent-color: var(--cor-destaque-primário);
+    cursor: pointer;
+}
+
 .botao-filtro-filmes {
     font: inherit;
     font-weight: 700;
@@ -1085,6 +1112,33 @@ main {
 
 .campo-genero-series select:focus-visible {
     border-color: var(--cor-destaque-secundario);
+}
+
+.campo-episodios-series {
+    display: grid;
+
+    gap: 7px;
+
+    min-width: min(280px, 100%);
+}
+
+.campo-episodios-series label {
+    font-size: .83rem;
+
+    color: var(--cor-texto-suave);
+}
+
+.campo-episodios-series output {
+    font-weight: 700;
+
+    color: var(--cor-texto);
+}
+
+.campo-episodios-series input {
+    width: 100%;
+
+    accent-color: var(--cor-destaque-primário);
+    cursor: pointer;
 }
 
 .botao-filtro-series {

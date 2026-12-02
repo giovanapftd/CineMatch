@@ -35,3 +35,43 @@ if (botaoExplorar && catalogo) {
         window.requestAnimationFrame(animarRolagem);
     });
 }
+
+
+
+
+
+const duracaoMaxima = document.querySelector("#duracao-maxima");
+const valorDuracaoMaxima = document.querySelector("#duracao-maxima-valor");
+
+if (duracaoMaxima && valorDuracaoMaxima) {
+    function mostrarDuracao(minutos) {
+        const horas = Math.floor(minutos / 60);
+        const minutosRestantes = minutos % 60;
+
+        if (minutosRestantes === 0) {
+            return `${horas} h`;
+        }
+
+        return `${horas} h ${minutosRestantes} min`;
+    }
+
+    const atualizarDuracao = () => {
+        valorDuracaoMaxima.textContent = mostrarDuracao(Number(duracaoMaxima.value));
+    };
+
+    duracaoMaxima.addEventListener("input", atualizarDuracao);
+    atualizarDuracao();
+}
+
+
+const episodiosMinimos = document.querySelector("#episodios-minimos");
+const valorEpisodiosMinimos = document.querySelector("#episodios-minimos-valor");
+
+if (episodiosMinimos && valorEpisodiosMinimos) {
+    const atualizarEpisodios = () => {
+        valorEpisodiosMinimos.textContent = `${episodiosMinimos.value} episódios ou mais`;
+    };
+
+    episodiosMinimos.addEventListener("input", atualizarEpisodios);
+    atualizarEpisodios();
+}

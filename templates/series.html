@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="shortcut icon" href="../img/favicon/favicon.ico" type="image/x-icon">
+
     <link rel="stylesheet" href="../style/style.css">
+
+    <script src="../js/script.js" defer></script>
+    
     <title>CineMatch</title>
 </head>
 <body>
@@ -72,6 +76,13 @@
                     </select>
                 </div>
 
+                <div class="campo-episodios-series">
+                    <label for="episodios-minimos">
+                        Episódios mínimos: <output id="episodios-minimos-valor" for="episodios-minimos">{{ episodios_visual }} episódios</output>
+                    </label>
+                    <input id="episodios-minimos" name="episodios_minimos" type="range" min="6" max="24" step="1" value="{{ episodios_visual }}">
+                </div>
+
                 <button class="botao-filtro-series" type="submit">Filtrar séries</button>
 
                 {% if genero_selecionado %}
@@ -94,7 +105,9 @@
 
                     <p>
                         {% if genero_selecionado %}
-                        Mostrando {{ series|length }} série(s) cadastradas neste gênero.
+                        Mostrando {{ series|length }} série(s) de {{ nome_genero }}{% if episodios_selecionados %} com pelo menos {{ episodios_visual }} episódios{% endif %}.
+                        {% elif episodios_selecionados %}
+                        Mostrando {{ series|length }} série(s) com pelo menos {{ episodios_visual }} episódios.
                         {% else %}
                         Uma seleção inicial com {{ series|length }} séries de gêneros variados.
                         {% endif %}

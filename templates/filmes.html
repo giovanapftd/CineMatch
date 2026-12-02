@@ -7,6 +7,9 @@
     <link rel="shortcut icon" href="../img/favicon/favicon.ico" type="image/x-icon">
     
     <link rel="stylesheet" href="../style/style.css">
+    
+    <script src="../js/script.js" defer></script>
+
     <title>CineMatch</title>
 </head>
 <body>
@@ -73,6 +76,13 @@
                     </select>
                 </div>
 
+                <div class="campo-duracao-filmes">
+                    <label for="duracao-maxima">
+                        Duração máxima: <output id="duracao-maxima-valor" for="duracao-maxima">{{ duracao_visual }} min</output>
+                    </label>
+                    <input id="duracao-maxima" name="duracao_maxima" type="range" min="60" max="210" step="5" value="{{ duracao_visual }}">
+                </div>
+
                 <button class="botao-filtro-filmes" type="submit">Filtrar filmes</button>
 
                 {% if genero_selecionado %}
@@ -95,7 +105,9 @@
 
                     <p>
                         {% if genero_selecionado %}
-                        Mostrando {{ filmes|length }} filme(s) cadastrados neste gênero.
+                        Mostrando {{ filmes|length }} filme(s) de {{ nome_genero }}{% if duracao_selecionada %} com até {{ duracao_visual }} minutos{% endif %}.
+                        {% elif duracao_selecionada %}
+                        Mostrando {{ filmes|length }} filme(s) com até {{ duracao_visual }} minutos.
                         {% else %}
                         Uma seleção inicial com {{ filmes|length }} filmes de gêneros variados.
                         {% endif %}
