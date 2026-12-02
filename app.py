@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import random
 
-from flask import Flask, render_template, request, send_from_directory
+from flask import Flask, redirect, render_template, request, send_from_directory
 from pyswip import Prolog
 
 
@@ -274,6 +274,23 @@ def series():
         nome_genero=generos.get(genero, ""),
         episodios_visual=episodios_minimos if episodios_minimos is not None else 6,
         episodios_selecionados=episodios_minimos is not None,
+    )
+
+
+@app.get("/genero.html")
+def pagina_genero():
+    genero = request.args.get("genero", "").strip().lower()
+    if genero not in generos:
+        return redirect("/inicio.html")
+
+    filmes = buscar_filmes(genero=genero)
+    series = buscar_series(genero=genero)
+
+    return render_template(
+        "genero.html",
+        nome_genero=generos[genero],
+        filmes=filmes,
+        series=series,
     )
 
 

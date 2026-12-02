@@ -219,6 +219,7 @@ nav li > a:focus-visible {
 
     color: var(--cor-texto);
     text-align: left;
+    text-decoration: none;
 
     display: block;
 
@@ -1411,5 +1412,72 @@ main {
 
     .grade-documentarios .poster-catalogo {
         height: 390px;
+    }
+}
+
+
+
+
+
+.pagina-genero {
+    width: 100%;
+
+    padding: 52px clamp(24px, 4vw, 56px) 80px;
+}
+
+.cabecalho-genero {
+    border-bottom: 1px solid var(--cor-borda);
+
+    padding: 0 0 34px;
+}
+
+.cabecalho-genero h1 {
+    font-family: var(--fonte-principal), Georgia, serif;
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    font-weight: 500;
+
+    color: var(--cor-texto);
+    line-height: 1;
+}
+
+.texto-introducao-genero {
+    color: var(--cor-texto-suave);
+    line-height: 1.65;
+
+    max-width: 600px;
+
+    margin-top: 13px;
+}
+
+.secao-genero {
+    padding-top: 34px;
+}
+
+.cabecalho-lista-genero {
+    margin-bottom: 20px;
+}
+
+.cabecalho-lista-genero h2 {
+    font-size: 1.45rem;
+    font-weight: 600;
+
+    color: var(--cor-texto);
+}
+
+.cabecalho-lista-genero p {
+    font-size: .9rem;
+
+    color: var(--cor-texto-suave);
+
+    margin-top: 8px;
+}
+
+
+
+
+
+@media (max-width: 680px) {
+    .pagina-genero {
+        padding: 38px 12px 60px;
     }
 }
