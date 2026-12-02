@@ -94,6 +94,31 @@
         </section>
 
 
+        <!-- Busca em Linguagem Natural -->
+        <section class="busca-natural" id="busca-natural" aria-labelledby="titulo-busca-natural">
+            <div class="conteudo-busca-natural">
+                <p class="etiqueta-catalogo">Recomendação personalizada</p>
+                <h2 id="titulo-busca-natural">O que você quer assistir?</h2>
+                <p>Escreva seu pedido do seu jeito. Você pode mencionar gênero, duração ou número de episódios.</p>
+
+                <form class="formulario-busca-natural" action="/recomendar" method="post">
+                    <label class="texto-somente-leitor" for="pedido-recomendacao">Descreva o que gostaria de assistir</label>
+                    <input
+                        id="pedido-recomendacao"
+                        name="pedido"
+                        type="search"
+                        maxlength="200"
+                        placeholder="Ex.: filme de ação até 2 horas"
+                        required
+                    >
+                    <button type="submit">Buscar recomendações</button>
+                </form>
+
+                <p class="exemplo-busca-natural">Exemplos: “série de drama com pelo menos 8 episódios” ou “documentário”.</p>
+            </div>
+        </section>
+
+
 
         <!-- Destaques do Catálogo -->
         <section class="catalogo-inicio" id="catalogo" aria-labelledby="titulo-catalogo">

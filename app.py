@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 import random
+import re
+import unicodedata
 
 from flask import Flask, redirect, render_template, request, send_from_directory
 from pyswip import Prolog
@@ -190,6 +192,63 @@ def buscar_series(genero=None, episodios_minimos=None):
     return series[:25]
 
 
+def normalizar_texto(texto):
+    texto = unicodedata.normalize("NFD", texto.lower())
+    return "".join(
+        caractere
+        for caractere in texto
+        if unicodedata.category(caractere) != "Mn"
+    )
+
+
+def interpretar_pedido(texto):
+    pedido = normalizar_texto(texto)
+    genero = None
+
+    generos_ordenados = sorted(
+        generos.items(),
+        key=lambda item: len(item[1]),
+        reverse=True,
+    )
+    for codigo, nome in generos_ordenados:
+        opcoes_genero = (normalizar_texto(nome), normalizar_texto(codigo.replace("_", " ")))
+        if any(re.search(rf"(?<!\w){re.escape(opcao)}(?!\w)", pedido) for opcao in opcoes_genero):
+            genero = codigo
+            break
+
+    menciona_filme = re.search(r"\b(filme|filmes|cinema)\b", pedido) is not None
+    menciona_serie = re.search(r"\b(serie|series)\b", pedido) is not None
+    tipo = "ambos" if menciona_filme and menciona_serie else None
+    if menciona_filme and not menciona_serie:
+        tipo = "filme"
+    elif menciona_serie and not menciona_filme:
+        tipo = "serie"
+
+    duracao_maxima = None
+    duracao_horas = re.search(
+        r"\b(\d{1,2})\s*(?:horas?|h)(?:\s*(?:e\s*)?(\d{1,2})\s*(?:min(?:utos?)?|m)?\b)?",
+        pedido,
+    )
+    if duracao_horas:
+        duracao_maxima = int(duracao_horas.group(1)) * 60 + int(duracao_horas.group(2) or 0)
+    else:
+        duracao_minutos = re.search(r"\b(\d{2,3})\s*(?:min(?:utos?)?)\b", pedido)
+        if duracao_minutos:
+            duracao_maxima = int(duracao_minutos.group(1))
+
+    episodios_minimos = None
+    episodios = re.search(r"\b(\d{1,3})\s*(?:episodios?|eps?)\b", pedido)
+    if episodios:
+        episodios_minimos = int(episodios.group(1))
+
+    return {
+        "genero": genero,
+        "tipo": tipo,
+        "duracao_maxima": duracao_maxima,
+        "episodios_minimos": episodios_minimos,
+    }
+
+
 
 
 
@@ -291,6 +350,70 @@ def pagina_genero():
         nome_genero=generos[genero],
         filmes=filmes,
         series=series,
+    )
+
+
+@app.post("/recomendar")
+def recomendar():
+    pedido = request.form.get("pedido", "").strip()
+    interpretacao = interpretar_pedido(pedido)
+    genero = interpretacao["genero"]
+    tipo = interpretacao["tipo"]
+    duracao_maxima = interpretacao["duracao_maxima"]
+    episodios_minimos = interpretacao["episodios_minimos"]
+    erro = ""
+
+    if not pedido:
+        erro = "Escreva o que você gostaria de assistir para receber sugestões."
+    elif len(pedido) > 200:
+        erro = "Resuma seu pedido em até 200 caracteres."
+    elif not any(valor is not None for valor in (genero, tipo, duracao_maxima, episodios_minimos)):
+        erro = "Não consegui identificar o gênero, tipo ou filtro. Tente: “filme de ação até 2 horas”."
+    elif duracao_maxima is not None and not 60 <= duracao_maxima <= 210:
+        erro = "A duração precisa ficar entre 1 hora e 3 horas e 30 minutos."
+    elif episodios_minimos is not None and episodios_minimos < 1:
+        erro = "A quantidade de episódios precisa ser maior que zero."
+    elif tipo == "filme" and episodios_minimos is not None:
+        erro = "A quantidade de episódios é um filtro para séries. Tente pedir uma série."
+    elif tipo == "serie" and duracao_maxima is not None:
+        erro = "A duração é um filtro para filmes. Tente pedir um filme."
+
+    mostrar_filmes = tipo != "serie"
+    mostrar_series = tipo != "filme"
+    filmes = []
+    series = []
+
+    if not erro:
+        if mostrar_filmes:
+            filmes = buscar_filmes(
+                genero=genero,
+                duracao_maxima=duracao_maxima,
+            )
+        if mostrar_series:
+            series = buscar_series(
+                genero=genero,
+                episodios_minimos=episodios_minimos,
+            )
+
+    criterios = []
+    if genero:
+        criterios.append(generos[genero])
+    if duracao_maxima is not None:
+        criterios.append(f"filmes com até {duracao_maxima} minutos")
+    if episodios_minimos is not None:
+        criterios.append(f"séries com pelo menos {episodios_minimos} episódios")
+
+    return render_template(
+        "resultado.html",
+        pedido=pedido,
+        erro=erro,
+        criterios=criterios,
+        filmes=filmes,
+        series=series,
+        mostrar_filmes=mostrar_filmes,
+        mostrar_series=mostrar_series,
+        nome_genero=generos.get(genero, ""),
+        generos=generos,
     )
 
 

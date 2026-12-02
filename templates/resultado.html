@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="../img/favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../style/style.css">
+    <title>Recomendações | CineMatch</title>
+</head>
+<body>
+    <!-- Barra de Navegação -->
+    <header>
+        <div>
+            <a class="titulo" href="/inicio.html">Cine<span class="palavra-destaque">Match</span></a>
+
+            <nav>
+                <ul>
+                    <li><a href="/inicio.html">Início</a></li>
+                    <li><a href="/filmes.html">Filmes</a></li>
+                    <li><a href="/series.html">Séries</a></li>
+                    <li><a href="/documentarios.html">Documentários</a></li>
+
+                    <li class="botao-genero">
+                        <button class="genre-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+                            Gêneros <span class="chevron"></span>
+                        </button>
+
+                        <div class="menu-genero" role="menu" aria-label="Gêneros">
+                            {% for codigo, nome in generos.items() %}
+                            <a class="opcao-genero" href="/genero.html?genero={{ codigo }}" role="menuitem">{{ nome }}</a>
+                            {% endfor %}
+                        </div>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+
+    <!-- Recomendações da Busca em Linguagem Natural -->
+    <main class="pagina-genero">
+        <section class="cabecalho-genero" aria-labelledby="titulo-recomendacoes">
+            <p class="etiqueta-catalogo">Catálogo CINEMATCH</p>
+            <h1 id="titulo-recomendacoes">Suas recomendações</h1>
+
+            {% if pedido %}
+            <p class="texto-introducao-genero">Você pediu: “{{ pedido }}”</p>
+            {% endif %}
+
+            {% if erro %}
+            <p class="mensagem-erro-busca" role="alert">{{ erro }}</p>
+            {% else %}
+            <p class="texto-introducao-genero">
+                {% if criterios %}
+                Filtros identificados: {{ criterios|join(", ") }}.
+                {% else %}
+                Seleção de filmes e séries de diferentes gêneros.
+                {% endif %}
+            </p>
+            {% endif %}
+
+            <a class="link-nova-busca" href="/inicio.html#busca-natural">Fazer outra busca</a>
+        </section>
+
+        {% if not erro and mostrar_filmes %}
+        <section class="secao-genero" aria-labelledby="titulo-filmes-recomendados">
+            <div class="cabecalho-lista-genero">
+
+                <div>
+                    <h2 id="titulo-filmes-recomendados">
+                        {% if nome_genero %}
+                        Filmes de {{ nome_genero }}
+                        {% else %}
+                        Filmes recomendados
+                        {% endif %}
+                    </h2>
+                    <p>{{ filmes|length }} filme(s) encontrados.</p>
+                </div>
+
+            </div>
+
+            <div class="grade-catalogo grade-filmes">
+
+                {% for filme in filmes %}
+                <article class="card-catalogo">
+
+                    <div class="poster-catalogo poster-filme">
+                        {% if filme.poster %}
+                        <img src="{{ filme.poster }}" alt="Pôster do filme {{ filme.titulo }}" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                        <span class="titulo-poster-fallback" hidden>{{ filme.titulo }}</span>
+                        {% else %}
+                        <span class="titulo-poster-fallback">{{ filme.titulo }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-card">
+                        <p class="detalhe-card">{{ filme.genero }} <span>•</span> {{ filme.duracao }} min</p>
+                        <h3>{{ filme.titulo }}</h3>
+                        <p>{{ filme.resumo }}</p>
+                    </div>
+
+                </article>
+                {% else %}
+
+                <p class="mensagem-sem-filmes">Não encontrei filmes com esses critérios.</p>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if not erro and mostrar_series %}
+        <section class="secao-genero" aria-labelledby="titulo-series-recomendadas">
+            <div class="cabecalho-lista-genero">
+
+                <div>
+                    <h2 id="titulo-series-recomendadas">
+                        {% if nome_genero %}
+                        Séries de {{ nome_genero }}
+                        {% else %}
+                        Séries recomendadas
+                        {% endif %}
+                    </h2>
+                    <p>{{ series|length }} série(s) encontradas.</p>
+                </div>
+
+            </div>
+
+            <div class="grade-catalogo grade-series">
+
+                {% for serie in series %}
+                <article class="card-catalogo">
+
+                    <div class="poster-catalogo poster-serie">
+                        {% if serie.poster %}
+                        <img src="{{ serie.poster }}" alt="Pôster da série {{ serie.titulo }}" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                        <span class="titulo-poster-fallback" hidden>{{ serie.titulo }}</span>
+                        {% else %}
+                        <span class="titulo-poster-fallback">{{ serie.titulo }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-card">
+                        <p class="detalhe-card">{{ serie.genero }} <span>•</span> {{ serie.episodios }} episódios</p>
+                        <h3>{{ serie.titulo }}</h3>
+                        <p>{{ serie.resumo }}</p>
+                    </div>
+
+                </article>
+                {% else %}
+
+                <p class="mensagem-sem-series">Não encontrei séries com esses critérios.</p>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
